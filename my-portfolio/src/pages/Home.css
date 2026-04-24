@@ -1,0 +1,231 @@
+.home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  padding: 0 80px;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-glow {
+  position: absolute;
+  top: 10%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,45,120,0.12) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.home-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.eyebrow-line {
+  flex: 1;
+  max-width: 40px;
+  height: 1px;
+  background: var(--pink);
+}
+
+.eyebrow-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--pink);
+  text-transform: uppercase;
+}
+
+.home-name {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 0.92;
+  margin-bottom: 28px;
+}
+
+.name-first {
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  color: var(--white);
+  display: block;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.name-last {
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  color: var(--pink);
+  font-style: italic;
+  display: block;
+  animation: slideUp 0.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.home-tagline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--white-dim);
+  margin-bottom: 24px;
+  animation: slideUp 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-bio {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--white-dim);
+  max-width: 500px;
+  margin-bottom: 40px;
+  animation: slideUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: slideUp 0.8s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 50px;
+  color: var(--white-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  animation: fadeIn 1s 1s both;
+}
+
+.home-scroll-hint span:first-child {
+  animation: bounce 2s 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* Right side grid */
+.home-grid {
+  position: relative;
+  z-index: 2;
+  animation: slideUp 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.grid-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--white-muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quick-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s, box-shadow 0.25s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--pink);
+  transition: width 0.3s;
+}
+
+.quick-card:hover {
+  border-color: var(--pink);
+  background: var(--surface2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px var(--pink-glow);
+}
+
+.quick-card:hover::after { width: 100%; }
+
+.quick-icon {
+  font-size: 14px;
+  color: var(--pink);
+  flex-shrink: 0;
+}
+
+.quick-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--white-dim);
+  text-transform: uppercase;
+}
+
+/* Corner decorations */
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+}
+.corner.tl { top: 40px; left: 40px; border-top: 1px solid var(--pink); border-left: 1px solid var(--pink); }
+.corner.tr { top: 40px; right: 40px; border-top: 1px solid var(--pink); border-right: 1px solid var(--pink); }
+.corner.bl { bottom: 40px; left: 40px; border-bottom: 1px solid var(--pink); border-left: 1px solid var(--pink); }
+.corner.br { bottom: 40px; right: 40px; border-bottom: 1px solid var(--pink); border-right: 1px solid var(--pink); }
+
+@media (max-width: 1000px) {
+  .home {
+    grid-template-columns: 1fr;
+    padding: 120px 32px 60px;
+    gap: 50px;
+    align-items: flex-start;
+  }
+  .home-grid { width: 100%; }
+  .quick-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .home { padding: 110px 20px 50px; }
+  .corner { display: none; }
+}

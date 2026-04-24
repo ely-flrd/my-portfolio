@@ -1,0 +1,78 @@
+.page-wrapper {
+  min-height: 100vh;
+  padding-top: 80px;
+  background: var(--black);
+}
+
+.page-breadcrumb {
+  padding: 20px 60px 0;
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.breadcrumb-home {
+  color: var(--pink);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.breadcrumb-home:hover { opacity: 0.7; }
+.breadcrumb-sep { color: var(--border); }
+.breadcrumb-current { color: var(--muted); }
+
+.page-header {
+  padding: 48px 60px 40px;
+  position: relative;
+}
+.page-header-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--pink);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.page-header-label::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--pink);
+}
+.page-header-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 32px;
+}
+.page-header-title em {
+  font-style: italic;
+  color: var(--pink);
+}
+.page-header-line {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+.page-content {
+  padding: 60px 60px 100px;
+  max-width: 1300px;
+}
+
+/* Page entry animation */
+.page-wrapper {
+  animation: pageEnter 0.5s ease forwards;
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .page-breadcrumb { padding: 16px 24px 0; }
+  .page-header { padding: 32px 24px 28px; }
+  .page-content { padding: 40px 24px 80px; }
+}

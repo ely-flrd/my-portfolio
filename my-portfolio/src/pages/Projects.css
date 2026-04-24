@@ -1,0 +1,124 @@
+.project-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--white-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.filter-btn:hover { border-color: var(--pink); color: var(--white); }
+.filter-btn.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.project-card.featured {
+  border-color: var(--pink);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(255,45,120,0.04) 100%);
+}
+
+.feat-badge {
+  position: absolute;
+  top: -1px;
+  right: 24px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--pink);
+  color: #fff;
+  padding: 4px 12px;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+}
+
+.proj-link {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--white-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.proj-link:hover, .proj-link.pink { color: var(--pink); }
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.project-desc {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--white-muted);
+  flex: 1;
+}
+
+.project-role {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.role-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--pink);
+  text-transform: uppercase;
+}
+
+.role-val {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white-dim);
+}
+
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: -4px;
+}
