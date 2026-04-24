@@ -22,11 +22,8 @@ const s = {
 
 // ── NAVBAR ───────────────────────────────────────────────
 function Navbar({ page, nav }) {
-  const [scrolled, setScrolled] = React.useState(false);
   React.useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', fn);
-    return () => window.removeEventListener('scroll', fn);
+    return () => {};
   }, []);
   const links = ['home','about','education','skills','projects','achievements','competitions','leadership','certificates','resume','contact'];
   return (
